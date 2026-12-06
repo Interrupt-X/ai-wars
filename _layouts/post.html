@@ -1,0 +1,33 @@
+---
+layout: default
+---
+<div class="progress" aria-hidden="true"></div>
+<article class="post wrap">
+  <header class="post-head">
+    <a class="back" href="{{ '/articles/' | relative_url }}">{% include icon.html name='back' %} All articles</a>
+    <h1>{{ page.title | escape }}</h1>
+    <div class="byline">
+      <a href="{{ '/about/' | relative_url }}">By {{ site.author | escape }}</a>
+      {% include meta.html date=page.date body=content %}
+    </div>
+  </header>
+  {% if page.image %}
+  <img class="cover" src="{{ page.image | relative_url }}" alt="{{ page.image_alt | default: '' | escape }}" fetchpriority="high">
+  {% endif %}
+  <div class="prose article-text">{{ content }}</div>
+  <footer class="post-end">
+    {% if page.tags.size > 0 %}
+    <ul class="tags" aria-label="Topics">{% for tag in page.tags %}<li><a href="{{ '/articles/' | relative_url }}?topic={{ tag | url_encode }}">{{ tag | escape }}</a></li>{% endfor %}</ul>
+    {% endif %}
+    <div class="post-actions">
+      <button class="back copy" type="button" hidden>{% include icon.html name='link' %}<span aria-live="polite">Copy link</span></button>
+      <a class="back" href="#top">Back to top {% include icon.html name='up' %}</a>
+    </div>
+    {% if page.previous or page.next %}
+    <nav class="neighbors" aria-label="More articles">
+      {% if page.previous %}<a href="{{ page.previous.url | relative_url }}"><small>Previous article</small>{{ page.previous.title | escape }}</a>{% endif %}
+      {% if page.next %}<a href="{{ page.next.url | relative_url }}"><small>Next article</small>{{ page.next.title | escape }}</a>{% endif %}
+    </nav>
+    {% endif %}
+  </footer>
+</article>

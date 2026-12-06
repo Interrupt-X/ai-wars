@@ -1,0 +1,17 @@
+<svg class="icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+{% case include.name %}
+{% when 'search' %}<circle cx="10.7" cy="10.7" r="7.3"/><path d="m16.1 16.1 5 5"/>
+{% when 'down' %}<path d="M12 3v17m-7-7 7 7 7-7"/>
+{% when 'arrow' %}<path d="M3 12h17m-7-7 7 7-7 7"/>
+{% when 'back' %}<path d="M21 12H4m7 7-7-7 7-7"/>
+{% when 'up' %}<path d="M12 21V4m-7 7 7-7 7 7"/>
+{% when 'external' %}<path d="M5 19 19 5M6 5h13v13"/>
+{% when 'clock' %}<circle cx="12" cy="12" r="9"/><path d="M12 6.8v5.5l3.5 2"/>
+{% when 'calendar' %}<rect x="3.4" y="5.2" width="17.2" height="15.6" rx="2.5"/><path d="M7.5 3v4M16.5 3v4M3.4 10h17.2"/>
+{% when 'menu' %}<path d="M3 6h18M3 12h18M3 18h18"/>
+{% when 'close' %}<path d="m5.5 5.5 13 13m-13 0 13-13"/>
+{% when 'link' %}<path d="M9 15l6-6m-4.8-2 2.5-2.5a4.8 4.8 0 0 1 6.8 6.8L17 13.8M13.8 17l-2.5 2.5a4.8 4.8 0 0 1-6.8-6.8L7 10.2"/>
+{% when 'rss' %}<circle cx="5.3" cy="18.7" r="1.1" fill="currentColor"/><path d="M4 10a10 10 0 0 1 10 10M4 4a16 16 0 0 1 16 16"/>
+{% when 'github' %}<path stroke="none" fill="currentColor" d="M12 .9a11.4 11.4 0 0 0-3.6 22.22c.57.1.78-.25.78-.55v-2.14c-3.17.69-3.84-1.35-3.84-1.35-.52-1.32-1.27-1.67-1.27-1.67-1.03-.71.08-.69.08-.69 1.15.09 1.75 1.18 1.75 1.18 1.02 1.75 2.67 1.25 3.32.96.1-.75.4-1.25.73-1.54-2.53-.29-5.2-1.27-5.2-5.64 0-1.25.45-2.27 1.18-3.07-.12-.29-.51-1.46.11-3.03 0 0 .96-.31 3.14 1.17a10.9 10.9 0 0 1 5.71 0c2.18-1.48 3.13-1.17 3.13-1.17.63 1.57.24 2.74.12 3.03a4.4 4.4 0 0 1 1.18 3.07c0 4.38-2.68 5.34-5.22 5.63.41.36.77 1.05.77 2.12v3.14c0 .3.21.66.79.55A11.4 11.4 0 0 0 12 .9Z"/>
+{% endcase %}
+</svg>

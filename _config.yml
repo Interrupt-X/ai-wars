@@ -1,0 +1,26 @@
+title: AI Wars
+author: Masood Saleem
+description: "Essays on artificial intelligence, programming, and the human side of computing."
+url: "https://masoodsaleem-cangel.github.io"
+baseurl: "/masoodsaleemaiwars.github.io"
+github_profile: "https://github.com/masoodsaleem-cangel"
+lang: en
+timezone: Asia/Karachi
+permalink: /articles/:year/:month/:day/:title/
+future: false
+markdown: kramdown
+plugins:
+  - jekyll-feed
+  - jekyll-sitemap
+defaults:
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: post
+exclude:
+  - README.md
+  - Gemfile
+  - Gemfile.lock
+  - LICENSE
+  - vendor

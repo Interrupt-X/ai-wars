@@ -1,0 +1,35 @@
+---
+layout: default
+title: Articles
+permalink: /articles/
+description: Browse and search the AI Wars archive by Masood Saleem.
+---
+<section class="inner archive wrap" aria-labelledby="archive-title">
+  <h1 id="archive-title">Articles</h1>
+  <div class="search-controls" hidden>
+    <label class="search-bar">
+      {% include icon.html name='search' %}
+      <span class="sr-only">Search by title, topic, or keyword</span>
+      <input type="search" id="search" placeholder="Search by title, topic, or keyword" autocomplete="off">
+    </label>
+    <p role="status" class="search-status sr-only"></p>
+  </div>
+  <div id="entries">
+    {% for post in site.posts %}
+    <article class="entry" data-tags="{{ post.tags | join: ' ' | escape }}">
+      <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%b %-d, %Y" }}</time>
+      <div>
+        <h2><a class="story-link" href="{{ post.url | relative_url }}">{{ post.title | escape }}</a></h2>
+        <p>{{ post.description | default: post.excerpt | strip_html | strip | truncatewords: 32 | escape }}</p>
+        {% if post.tags.size > 0 %}<ul class="tags" aria-label="Topics">{% for tag in post.tags %}<li>{{ tag | escape }}</li>{% endfor %}</ul>{% endif %}
+      </div>
+      {% include icon.html name='external' %}
+    </article>
+    {% endfor %}
+  </div>
+  <div class="empty" hidden>
+    <h2>No matching articles</h2>
+    <p>Try another title or topic.</p>
+    <button class="text-link" type="button" id="clear-search">Clear search {% include icon.html name='arrow' %}</button>
+  </div>
+</section>

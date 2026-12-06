@@ -1,0 +1,24 @@
+---
+layout: default
+---
+<section class="hero" aria-labelledby="blog-title">
+  <img class="panorama" src="{{ '/assets/images/horizon.webp' | relative_url }}" width="2172" height="724" fetchpriority="high" alt="">
+  <div class="wrap hero-content">
+    <h1 id="blog-title"><span class="sr-only">{{ site.title | escape }}</span>{% include wordmark.html %}</h1>
+    <p>{{ site.description | escape }}</p>
+    <a class="button" href="#latest">Explore articles {% include icon.html name='down' %}</a>
+  </div>
+</section>
+<section class="wrap latest" id="latest" aria-labelledby="latest-heading">
+  <div class="section-bar">
+    <h2 id="latest-heading">Latest {% if site.posts.size == 1 %}article{% else %}articles{% endif %}</h2>
+    <a class="text-link all" href="{{ '/articles/' | relative_url }}">View all {% include icon.html name='arrow' %}</a>
+  </div>
+  <div class="stories">
+    {% for post in site.posts limit: 3 %}
+      {% include card.html post=post %}
+    {% else %}
+      <p>The first article is on its way.</p>
+    {% endfor %}
+  </div>
+</section>

@@ -1,0 +1,12 @@
+{% assign entry = include.post %}
+<article class="card{% unless entry.image %} text-only{% endunless %}">
+  {% if entry.image %}
+  <div class="art"><img src="{{ entry.image | relative_url }}" alt="{{ entry.image_alt | default: '' | escape }}" loading="lazy" decoding="async"></div>
+  {% endif %}
+  <div class="card-copy">
+    {% include meta.html date=entry.date body=entry.content %}
+    <h3><a class="story-link" href="{{ entry.url | relative_url }}">{{ entry.title | escape }}</a></h3>
+    <p>{{ entry.description | default: entry.excerpt | strip_html | strip | truncatewords: 32 | escape }}</p>
+    <span class="text-link" aria-hidden="true">Read article {% include icon.html name='arrow' %}</span>
+  </div>
+</article>

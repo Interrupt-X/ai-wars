@@ -1,0 +1,7 @@
+{% assign words = include.body | strip_html | number_of_words %}
+{% assign minutes = words | plus: 219 | divided_by: 220 %}
+<div class="meta">
+  <time datetime="{{ include.date | date_to_xmlschema }}">{% include icon.html name='calendar' %}{{ include.date | date: "%b %-d, %Y" }}</time>
+  <span class="meta-dot" aria-hidden="true"></span>
+  <span>{% include icon.html name='clock' %}{% if minutes < 1 %}1{% else %}{{ minutes }}{% endif %} min read</span>
+</div>

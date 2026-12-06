@@ -1,0 +1,22 @@
+---
+layout: default
+title: About
+permalink: /about/
+description: Masood Saleem writes AI Wars, a personal journal about artificial intelligence and programming.
+---
+<article class="inner about wrap">
+  <div>
+    <p class="eyebrow">About the author</p>
+    <h1>{{ site.author | escape }}</h1>
+    <div class="prose">
+      <p>In college, I rewrote ELIZA in Borland C. I knew exactly how the program picked its replies, yet it could still give the impression that someone was listening.</p>
+      <p>That gap between what a program does and what we think it understands is one of the reasons I write <em>{{ site.title | escape }}</em>.</p>
+      <p>Here I explore artificial intelligence, the craft of programming, and what we can learn from older machines.</p>
+    </div>
+    <div class="about-links">
+      <a class="text-link" href="{{ '/articles/' | relative_url }}">Browse articles {% include icon.html name='arrow' %}</a>
+      <a class="text-link" href="{{ site.github_profile }}">GitHub {% include icon.html name='external' %}</a>
+    </div>
+  </div>
+  <img src="{{ '/assets/images/horizon.webp' | relative_url }}" alt="A lone astronaut looking across a rocky ridge toward a blue planet">
+</article>
